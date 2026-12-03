@@ -4,6 +4,10 @@ declare(strict_types=1);
 namespace ksfraser\FrontAccounting\Sales\Service;
 
 use ksfraser\FrontAccounting\Sales\Entity\InvoiceDTO;
+use ksfraser\FrontAccounting\NativeResponder\Native\FaCustomerBranchNative;
+use ksfraser\FrontAccounting\NativeResponder\Native\FaCustomerNative;
+use ksfraser\FrontAccounting\NativeResponder\Native\FaSalesInvoiceNative;
+use ksfraser\FrontAccounting\NativeResponder\Response\ErrorResult;
 
 /**
  * InvoiceCreationService — writes a native FA sales invoice from staged lines.
@@ -120,12 +124,22 @@ class InvoiceCreationService
             }
         }
 
-        // Cart::write() opens and commits its own transaction and returns the
-        // new document number.
-        $transNo = $cart->write();
+        // Write the invoice via NativeResponder CREATE_SALES_INVOICE →
+        // write_sales_invoice(). The cart object is passed to the wrapper which
+        // invokes FA's own write_sales_invoice() and returns the trans number.
+        $invoiceWrapper = new FaSalesInvoiceNative();
+        $writeResult = $invoiceWrapper->dispatch('CREATE_SALES_INVOICE', [
+            'invoice' => $cart,
+        ]);
+
+        if ($writeResult instanceof ErrorResult) {
+            throw new \RuntimeException($writeResult->message());
+        }
+
+        $transNo = (int)$writeResult->row();
 
         if (!$transNo) {
-            throw new \RuntimeException('write_sales_invoice() did not return an invoice number');
+            throw new \RuntimeException('CREATE_SALES_INVOICE did not return an invoice number');
         }
 
         $result = [
@@ -230,17 +244,15 @@ class InvoiceCreationService
      */
     private function loadCustomer($debtorNo)
     {
-        if (!function_exists('get_customer')) {
-            throw new \RuntimeException(
-                'FA core unavailable: get_customer() not loaded '
-                . '(includes/db/customer_db.inc not included)'
-            );
-        }
-
-        $customer = get_customer($debtorNo);
-        if (!$customer) {
+        $customerWrapper = new FaCustomerNative();
+        $customerResult = $customerWrapper->dispatch('FETCH_CUSTOMER', [
+            'customer_id' => $debtorNo,
+        ]);
+        if ($customerResult instanceof ErrorResult || !$customerResult->hasData()) {
             throw new \RuntimeException("Debtor $debtorNo does not exist in FA");
         }
+
+        $customer = $customerResult->row();
 
         return array(
             'name' => isset($customer['name']) ? $customer['name'] : '',
@@ -259,16 +271,20 @@ class InvoiceCreationService
      */
     private function firstBranch($debtorNo)
     {
-        // FA's own accessor for "the branch to use by default" — note there is
-        // no get_customer_branches() in 2.4.3.
-        if (!function_exists('get_default_branch')) {
+        // FA's own accessor for "the branch to use by default" — routed through
+        // NativeResponder FETCH_DEFAULT_BRANCH (FaCustomerBranchNative).
+        $branchWrapper = new FaCustomerBranchNative();
+        $branchResult = $branchWrapper->dispatch('FETCH_DEFAULT_BRANCH', [
+            'customer_id' => $debtorNo,
+        ]);
+        if ($branchResult instanceof ErrorResult || !$branchResult->hasData()) {
             throw new \RuntimeException(
-                'A branch_code is required: get_default_branch() unavailable'
+                'A branch_code is required: no default branch for debtor'
             );
         }
 
-        $branch = get_default_branch($debtorNo);
-        if (!$branch || !isset($branch['branch_id'])) {
+        $branch = $branchResult->row();
+        if (!isset($branch['branch_id'])) {
             throw new \RuntimeException(
                 "Debtor $debtorNo has no sales branch; a branch_code is required"
             );
