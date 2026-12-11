@@ -1,6 +1,6 @@
 # UC-SAL-005 — Enhance Direct Invoice PRINT
 
-@BABOK Related: (standalone import — no BR ancestor) — imported from Mantis #0000050
+@BABOK Related: UC-SAL-005, BR-SALES-001
 Status: Imported (new / open) — needs review
 Module: ksf_FA_Sales
 Imported as: Use Case (Mantis type: IDEA)
@@ -49,7 +49,7 @@ Handle split payments.
 
 ## Relationships
 
-**Parent:** _none (root requirement)_
+**Parent:** `ksf_FA_Sales/ProjectDcs/BR/BR-SALES-001-sales-opportunities-contracts.md`
 
 **Children:** _none_
 

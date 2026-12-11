@@ -1,6 +1,6 @@
 # UC-SAL-004 — Passthrough sales
 
-@BABOK Related: (standalone import — no BR ancestor) — imported from Mantis #0000044
+@BABOK Related: UC-SAL-004, BR-SALES-001
 Status: Historical (resolved / fixed) — imported from archive
 Module: ksf_FA_Sales
 Imported as: Use Case (Mantis type: IDEA)
@@ -31,7 +31,7 @@ Have 1 screen which takes care of all these pieces in 1 fell swoop.
 
 ## Relationships
 
-**Parent:** _none (root requirement)_
+**Parent:** `ksf_FA_Sales/ProjectDcs/BR/BR-SALES-001-sales-opportunities-contracts.md`
 
 **Children:** _none_
 

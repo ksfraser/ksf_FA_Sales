@@ -18,6 +18,10 @@ Desired Recurrent Invoice covers period from %s."), $to);
 
 ## Relationships
 
+**Tests:** UAT-SAL-001
+
+**Use Cases:** `ksf_FA_Sales/ProjectDcs/UC-SAL-001-recurrent-invoice-period.md`
+
 **Parent:** _none (root requirement)_
 
 **Children:** _none_

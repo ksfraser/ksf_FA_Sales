@@ -1,6 +1,6 @@
 # UC-SAL-003 — Returns Module
 
-@BABOK Related: (standalone import — no BR ancestor) — imported from Mantis #0000013
+@BABOK Related: UC-SAL-003, BR-SALES-001
 Status: Imported (new / open) — needs review
 Module: ksf_FA_Sales
 Imported as: Use Case (Mantis type: IDEA)
@@ -55,7 +55,7 @@ record payment to customer method, amount. (FrontAccounting)
 
 ## Relationships
 
-**Parent:** _none (root requirement)_
+**Parent:** `ksf_FA_Sales/ProjectDcs/BR/BR-SALES-001-sales-opportunities-contracts.md`
 
 **Children:** _none_
 

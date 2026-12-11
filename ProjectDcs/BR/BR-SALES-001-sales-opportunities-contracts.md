@@ -67,3 +67,8 @@ CREATE TABLE `0_billing_batch_items` (
 ```
 
 Billing batch items created by `expense_approval_billing_applied` hook, then AR batches for invoicing.
+
+## Relationships
+
+**Use Cases:** `ksf_FA_Sales/ProjectDcs/UC-SAL-002-daily-category-sale.md`, `ksf_FA_Sales/ProjectDcs/UC-SAL-003-returns-module.md`, `ksf_FA_Sales/ProjectDcs/UC-SAL-004-passthrough-sales.md`, `ksf_FA_Sales/ProjectDcs/UC-SAL-005-enhance-direct-invoice-print.md`, `ksf_FA_Sales/ProjectDcs/UC-SAL-006-sales-order-status-comments.md`, `ksf_FA_Sales/ProjectDcs/UC-SAL-007-product-not-in-drop-down-in-direct-invoice.md`
+**Tests:** UAT-SAL-002, UAT-SAL-003, UAT-SAL-004, UAT-SAL-005, UAT-SAL-006, UAT-SAL-007

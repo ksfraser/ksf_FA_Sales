@@ -1,6 +1,6 @@
 # UC-SAL-006 — Sales Order - Status Comments
 
-@BABOK Related: (standalone import — no BR ancestor) — imported from Mantis #0000066
+@BABOK Related: UC-SAL-006, BR-SALES-001
 Status: Imported (new / open) — needs review
 Module: ksf_FA_Sales
 Imported as: Use Case (Mantis type: IDEA)
@@ -19,7 +19,7 @@ Push Note to CRM. Do we need to generate CASEs for outstanding sales orders and 
 
 ## Relationships
 
-**Parent:** _none (root requirement)_
+**Parent:** `ksf_FA_Sales/ProjectDcs/BR/BR-SALES-001-sales-opportunities-contracts.md`
 
 **Children:** _none_
 

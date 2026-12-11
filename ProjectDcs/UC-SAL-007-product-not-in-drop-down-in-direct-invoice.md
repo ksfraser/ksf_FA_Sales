@@ -1,6 +1,6 @@
 # UC-SAL-007 — Product not in drop down in Direct Invoice
 
-@BABOK Related: (standalone import — no BR ancestor) — imported from Mantis #0002498
+@BABOK Related: UC-SAL-007, BR-SALES-001
 Status: Historical (resolved / fixed) — imported from archive
 Module: ksf_FA_Sales
 Imported as: Use Case (Mantis type: IDEA)
@@ -15,7 +15,7 @@ New product not showing as saleable in Direct Invoice.
 
 ## Relationships
 
-**Parent:** _none (root requirement)_
+**Parent:** `ksf_FA_Sales/ProjectDcs/BR/BR-SALES-001-sales-opportunities-contracts.md`
 
 **Children:** _none_
 
