@@ -137,7 +137,13 @@ class hooks_ksf_FA_Sales extends hooks
             $service = new \ksfraser\FrontAccounting\Sales\Service\InvoiceSearchService();
             $candidates = $service->findCandidates($criteria);
         } catch (\Exception $e) {
-            error_log('ksf_FA_Sales: SEARCH_SALES_INVOICE failed: ' . $e->getMessage());
+            if (function_exists('hook_invoke_all')) {
+                hook_invoke_all('ksf_log', [
+                    'module' => $this->module_name,
+                    'level' => 'error',
+                    'message' => 'ksf_FA_Sales: SEARCH_SALES_INVOICE failed: ' . $e->getMessage(),
+                ]);
+            }
             return array();
         }
 
