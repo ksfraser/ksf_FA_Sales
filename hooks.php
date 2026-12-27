@@ -138,11 +138,12 @@ class hooks_ksf_FA_Sales extends hooks
             $candidates = $service->findCandidates($criteria);
         } catch (\Exception $e) {
             if (function_exists('hook_invoke_all')) {
-                hook_invoke_all('ksf_log', [
+                $payload = [
                     'module' => $this->module_name,
                     'level' => 'error',
                     'message' => 'ksf_FA_Sales: SEARCH_SALES_INVOICE failed: ' . $e->getMessage(),
-                ]);
+                ];
+                hook_invoke_all('ksf_log', $payload);
             }
             return array();
         }
